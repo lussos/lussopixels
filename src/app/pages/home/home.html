@@ -1,0 +1,100 @@
+<div class="py-16 sm:py-24">
+  <p class="text-sm font-medium text-muted">
+    {{ profile.name }} ({{ profile.nickname }}) · {{ profile.role }}
+  </p>
+  <h1 class="mt-4 max-w-2xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
+    {{ profile.headline }}
+  </h1>
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 240 16"
+    fill="none"
+    class="mt-4 h-4 w-60 max-w-full text-accent"
+  >
+    <path
+      d="M3 11C45 4 92 3 128 7s72 6 109-3"
+      stroke="currentColor"
+      stroke-width="3"
+      stroke-linecap="round"
+      pathLength="1"
+      stroke-dasharray="1"
+      class="motion-safe:animate-draw"
+    />
+  </svg>
+  <p class="mt-6 max-w-xl text-lg text-pretty text-muted">{{ profile.intro }}</p>
+  <div class="mt-8 flex flex-wrap gap-3">
+    <a appButtonLink variant="primary" href="#work">See my work</a>
+    <a appButtonLink href="#contact">Get in touch</a>
+  </div>
+</div>
+
+<app-section anchor="work" heading="Selected work">
+  @for (project of profile.projects; track project.name) {
+    <article class="rounded-xl border border-subtle bg-surface p-6 sm:p-8">
+      <h3 class="text-2xl font-semibold tracking-tight">{{ project.name }}</h3>
+      <p class="mt-3 text-pretty text-muted">{{ project.summary }}</p>
+      <ul class="mt-4 list-disc space-y-1 pl-5 tabular-nums marker:text-accent">
+        @for (fact of project.facts; track fact) {
+          <li>{{ fact }}</li>
+        }
+      </ul>
+      <ul class="mt-4 flex flex-wrap gap-x-6">
+        @for (link of project.links; track link.url) {
+          <li>
+            <a appTextLink [href]="link.url">{{ link.label }}</a>
+          </li>
+        }
+      </ul>
+    </article>
+  }
+</app-section>
+
+<app-section anchor="experience" heading="Experience">
+  <ul class="space-y-6">
+    @for (role of profile.experience; track role.company) {
+      <li>
+        <h3 class="font-semibold">
+          <a appTextLink [href]="role.url">{{ role.company }}</a>
+        </h3>
+        <p>{{ role.title }}</p>
+        <p class="text-sm text-muted tabular-nums">{{ role.detail }}</p>
+      </li>
+    }
+  </ul>
+</app-section>
+
+<app-section anchor="skills" heading="What I reach for">
+  <ul class="flex flex-wrap gap-2">
+    @for (skill of profile.skills; track skill) {
+      <li class="rounded-full border border-subtle bg-surface px-3 py-1 text-sm">{{ skill }}</li>
+    }
+  </ul>
+</app-section>
+
+<app-section anchor="earlier" heading="Earlier design work">
+  <dl class="space-y-5">
+    @for (group of profile.earlierWork; track group.area) {
+      <div>
+        <dt class="font-semibold">{{ group.area }}</dt>
+        <dd class="mt-1 text-pretty text-muted">{{ group.titles }}</dd>
+      </div>
+    }
+  </dl>
+</app-section>
+
+<app-section anchor="contact" heading="Contact">
+  <p class="text-2xl font-semibold tracking-tight text-balance">Have something to build?</p>
+  <div class="mt-6 flex flex-wrap gap-3">
+    @if (profile.email) {
+      <a appButtonLink variant="primary" [href]="'mailto:' + profile.email">Email me</a>
+    }
+    <a
+      appButtonLink
+      [variant]="profile.email ? 'secondary' : 'primary'"
+      [href]="profile.upwork.url"
+    >
+      {{ profile.upwork.label }}
+    </a>
+    <a appButtonLink [href]="profile.github.url">{{ profile.github.label }}</a>
+  </div>
+</app-section>

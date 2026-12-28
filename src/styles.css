@@ -1,0 +1,42 @@
+@import 'tailwindcss';
+
+/*
+ * Semantic design tokens. Components use these names only (bg-surface, text-muted,
+ * border-subtle) and never raw colours. Each token carries its light and dark value,
+ * so the two themes cannot drift apart.
+ */
+:root {
+  color-scheme: light dark;
+}
+
+@theme {
+  --color-background: light-dark(#fbfbfc, #101118);
+  --color-surface: light-dark(#ffffff, #181a23);
+  --color-surface-active: light-dark(#eef0f5, #222533);
+  --color-foreground: light-dark(#14161f, #eef0f6);
+  --color-muted: light-dark(#565b6e, #a3a8bb);
+  --color-subtle: light-dark(#e1e3ea, #2a2d3b);
+  --color-accent: light-dark(#2f3fd6, #9aa5ff);
+  --color-accent-hover: light-dark(#2533b8, #b3bbff);
+  --color-accent-active: light-dark(#1d2894, #cbd1ff);
+  --color-accent-foreground: light-dark(#ffffff, #101118);
+  --color-ring: light-dark(#2f3fd6, #9aa5ff);
+
+  --animate-draw: draw 1.2s cubic-bezier(0.65, 0, 0.35, 1) both;
+
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
